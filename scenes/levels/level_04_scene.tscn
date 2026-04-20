@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://eueu1ayx2uyf"]
+
+[ext_resource type="Script" uid="uid://cutc8ldwh8obt" path="res://scripts/levels/level_scene_definition.gd" id="1_rxq3a"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/origin_marker.tscn" id="2_stnob"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/player_marker.tscn" id="3_vsrdm"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/box_marker.tscn" id="4_4o4rh"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/goal_marker.tscn" id="5_q1e5m"]
+
+[node name="Level04Scene" type="Node2D" unique_id=1027449077]
+script = ExtResource("1_rxq3a")
+level_name = "Level4"
+level_order = 4
+board_hint_size = Vector2i(2, 2)
+stair_distance_edges = PackedInt32Array(2, 5, 8)
+stair_delay_values = PackedInt32Array(1, 2, 3, 4)
+distance_delay_table = PackedInt32Array(0, 1, 1, 2, 2, 3)
+
+[node name="PlayableCells" type="Node2D" parent="." unique_id=755371072]
+
+[node name="Markers" type="Node2D" parent="." unique_id=86681424]
+
+[node name="Origin" parent="Markers" unique_id=978633326 instance=ExtResource("2_stnob")]
+
+[node name="Player" parent="Markers" unique_id=46169441 instance=ExtResource("3_vsrdm")]
+
+[node name="BoxA" parent="Markers" unique_id=1713746993 instance=ExtResource("4_4o4rh")]
+position = Vector2(0, 64)
+
+[node name="GoalA" parent="Markers" unique_id=1655290918 instance=ExtResource("5_q1e5m")]
+position = Vector2(64, 0)

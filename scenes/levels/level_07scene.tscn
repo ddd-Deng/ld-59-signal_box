@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://b0kw1uo5hx3oj"]
+
+[ext_resource type="Script" uid="uid://cutc8ldwh8obt" path="res://scripts/levels/level_scene_definition.gd" id="1_g2vha"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/playable_cell_marker.tscn" id="2_g2vha"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/origin_marker.tscn" id="2_jmgur"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/player_marker.tscn" id="3_xryyl"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/box_marker.tscn" id="4_ca5sm"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/goal_marker.tscn" id="5_ktsrb"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/wall_marker.tscn" id="6_b0h3j"]
+
+[node name="Level07Scene" type="Node2D" unique_id=1027449077]
+script = ExtResource("1_g2vha")
+level_name = "Level7"
+level_order = 7
+stair_distance_edges = PackedInt32Array(2, 5, 8)
+stair_delay_values = PackedInt32Array(1, 2, 3, 4)
+distance_delay_table = PackedInt32Array(0, 1, 1, 2, 2, 3)
+
+[node name="PlayableCells" type="Node2D" parent="." unique_id=755371072]
+
+[node name="PlayableCellMarker" parent="PlayableCells" unique_id=86794793 instance=ExtResource("2_g2vha")]
+
+[node name="PlayableCellMarker2" parent="PlayableCells" unique_id=1580131536 instance=ExtResource("2_g2vha")]
+position = Vector2(64, 0)
+
+[node name="PlayableCellMarker3" parent="PlayableCells" unique_id=263501513 instance=ExtResource("2_g2vha")]
+position = Vector2(128, 0)
+
+[node name="PlayableCellMarker4" parent="PlayableCells" unique_id=600658840 instance=ExtResource("2_g2vha")]
+position = Vector2(192, 0)
+
+[node name="PlayableCellMarker5" parent="PlayableCells" unique_id=68110028 instance=ExtResource("2_g2vha")]
+position = Vector2(256, 0)
+
+[node name="PlayableCellMarker6" parent="PlayableCells" unique_id=718370150 instance=ExtResource("2_g2vha")]
+position = Vector2(320, 0)
+
+[node name="PlayableCellMarker7" parent="PlayableCells" unique_id=276476872 instance=ExtResource("2_g2vha")]
+position = Vector2(320, 64)
+
+[node name="PlayableCellMarker8" parent="PlayableCells" unique_id=1463006721 instance=ExtResource("2_g2vha")]
+position = Vector2(320, 128)
+
+[node name="PlayableCellMarker9" parent="PlayableCells" unique_id=781970622 instance=ExtResource("2_g2vha")]
+position = Vector2(256, 64)
+
+[node name="PlayableCellMarker10" parent="PlayableCells" unique_id=1174640468 instance=ExtResource("2_g2vha")]
+position = Vector2(320, 192)
+
+[node name="PlayableCellMarker11" parent="PlayableCells" unique_id=1451549188 instance=ExtResource("2_g2vha")]
+position = Vector2(320, 256)
+
+[node name="PlayableCellMarker12" parent="PlayableCells" unique_id=1783387000 instance=ExtResource("2_g2vha")]
+position = Vector2(320, 320)
+
+[node name="PlayableCellMarker13" parent="PlayableCells" unique_id=12595198 instance=ExtResource("2_g2vha")]
+position = Vector2(256, 320)
+
+[node name="PlayableCellMarker14" parent="PlayableCells" unique_id=1867885674 instance=ExtResource("2_g2vha")]
+position = Vector2(256, 256)
+
+[node name="PlayableCellMarker15" parent="PlayableCells" unique_id=844914233 instance=ExtResource("2_g2vha")]
+position = Vector2(192, 256)
+
+[node name="PlayableCellMarker16" parent="PlayableCells" unique_id=1755956795 instance=ExtResource("2_g2vha")]
+position = Vector2(0, 320)
+
+[node name="PlayableCellMarker17" parent="PlayableCells" unique_id=1421034048 instance=ExtResource("2_g2vha")]
+position = Vector2(0, 256)
+
+[node name="PlayableCellMarker18" parent="PlayableCells" unique_id=1277112649 instance=ExtResource("2_g2vha")]
+position = Vector2(64, 256)
+
+[node name="PlayableCellMarker19" parent="PlayableCells" unique_id=1249242900 instance=ExtResource("2_g2vha")]
+position = Vector2(0, 192)
+
+[node name="PlayableCellMarker20" parent="PlayableCells" unique_id=714937259 instance=ExtResource("2_g2vha")]
+position = Vector2(64, 192)
+
+[node name="PlayableCellMarker21" parent="PlayableCells" unique_id=945077538 instance=ExtResource("2_g2vha")]
+position = Vector2(128, 192)
+
+[node name="PlayableCellMarker22" parent="PlayableCells" unique_id=205721703 instance=ExtResource("2_g2vha")]
+position = Vector2(128, 256)
+
+[node name="Markers" type="Node2D" parent="." unique_id=86681424]
+
+[node name="Origin" parent="Markers" unique_id=978633326 instance=ExtResource("2_jmgur")]
+
+[node name="Player" parent="Markers" unique_id=46169441 instance=ExtResource("3_xryyl")]
+position = Vector2(64, 0)
+
+[node name="BoxA" parent="Markers" unique_id=1713746993 instance=ExtResource("4_ca5sm")]
+position = Vector2(192, 0)
+
+[node name="GoalA" parent="Markers" unique_id=1655290918 instance=ExtResource("5_ktsrb")]
+position = Vector2(0, 320)
+
+[node name="WallMarker" parent="Markers" unique_id=1043864137 instance=ExtResource("6_b0h3j")]
+position = Vector2(64, 256)
+
+[node name="WallMarker2" parent="Markers" unique_id=454356155 instance=ExtResource("6_b0h3j")]
+position = Vector2(64, 320)
+
+[node name="WallMarker3" parent="Markers" unique_id=177949831 instance=ExtResource("6_b0h3j")]
+position = Vector2(128, 320)
+
+[node name="WallMarker4" parent="Markers" unique_id=71436608 instance=ExtResource("6_b0h3j")]
+position = Vector2(192, 320)
+
+[node name="WallMarker5" parent="Markers" unique_id=1203270512 instance=ExtResource("6_b0h3j")]
+position = Vector2(192, 192)
+
+[node name="WallMarker6" parent="Markers" unique_id=650380700 instance=ExtResource("6_b0h3j")]
+position = Vector2(256, 192)
+
+[node name="WallMarker7" parent="Markers" unique_id=1910576491 instance=ExtResource("6_b0h3j")]
+position = Vector2(256, 128)
+
+[node name="WallMarker8" parent="Markers" unique_id=289551019 instance=ExtResource("6_b0h3j")]
+position = Vector2(192, 128)
+
+[node name="WallMarker9" parent="Markers" unique_id=1297014689 instance=ExtResource("6_b0h3j")]
+position = Vector2(192, 64)
+
+[node name="WallMarker10" parent="Markers" unique_id=1409729736 instance=ExtResource("6_b0h3j")]
+position = Vector2(128, 64)
+
+[node name="WallMarker11" parent="Markers" unique_id=861169636 instance=ExtResource("6_b0h3j")]
+position = Vector2(128, 128)
+
+[node name="WallMarker12" parent="Markers" unique_id=467441327 instance=ExtResource("6_b0h3j")]
+position = Vector2(64, 128)
+
+[node name="WallMarker13" parent="Markers" unique_id=1275660662 instance=ExtResource("6_b0h3j")]
+position = Vector2(64, 64)
+
+[node name="WallMarker14" parent="Markers" unique_id=1017534956 instance=ExtResource("6_b0h3j")]
+position = Vector2(0, 64)
+
+[node name="WallMarker15" parent="Markers" unique_id=912388943 instance=ExtResource("6_b0h3j")]
+position = Vector2(0, 128)

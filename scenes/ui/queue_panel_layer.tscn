@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/queue_panel.gd" id="1_queue"]
+[ext_resource type="Script" path="res://scripts/ui/queue_timeline.gd" id="2_timeline"]
+
+[node name="QueuePanel" type="CanvasLayer"]
+script = ExtResource("1_queue")
+
+[node name="QueueContainer" type="PanelContainer" parent="."]
+offset_left = 16.0
+offset_top = 620.0
+offset_right = 1264.0
+offset_bottom = 880.0
+
+[node name="QueueVBox" type="VBoxContainer" parent="QueueContainer"]
+layout_mode = 2
+
+[node name="Timeline" type="Control" parent="QueueContainer/QueueVBox"]
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+size_flags_vertical = 1
+script = ExtResource("2_timeline")
+
+[node name="QueueDetails" type="RichTextLabel" parent="QueueContainer/QueueVBox"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_vertical = 0
+scroll_active = true
+text = ""
+autowrap_mode = 3
+visible = false

@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bg0gltsd2u0wq"]
+
+[ext_resource type="Script" uid="uid://cutc8ldwh8obt" path="res://scripts/levels/level_scene_definition.gd" id="1_2diqj"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/origin_marker.tscn" id="2_oobhy"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/player_marker.tscn" id="3_sxuau"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/box_marker.tscn" id="4_mk2ji"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/goal_marker.tscn" id="5_gi5xv"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/enemy_marker.tscn" id="6_721ni"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/wall_marker.tscn" id="7_oobhy"]
+
+[node name="Level13Scene" type="Node2D" unique_id=1027449077]
+script = ExtResource("1_2diqj")
+level_name = "Level13"
+level_order = 13
+board_hint_size = Vector2i(8, 8)
+stair_distance_edges = PackedInt32Array(2, 5, 8)
+stair_delay_values = PackedInt32Array(1, 2, 3, 4)
+distance_delay_table = PackedInt32Array(0, 1, 1, 2, 2, 3)
+
+[node name="PlayableCells" type="Node2D" parent="." unique_id=755371072]
+
+[node name="Markers" type="Node2D" parent="." unique_id=86681424]
+
+[node name="Origin" parent="Markers" unique_id=978633326 instance=ExtResource("2_oobhy")]
+
+[node name="Player" parent="Markers" unique_id=46169441 instance=ExtResource("3_sxuau")]
+position = Vector2(64, 64)
+
+[node name="BoxA" parent="Markers" unique_id=1713746993 instance=ExtResource("4_mk2ji")]
+position = Vector2(192, 64)
+
+[node name="GoalA" parent="Markers" unique_id=1655290918 instance=ExtResource("5_gi5xv")]
+position = Vector2(448, 448)
+
+[node name="EnemyMarker" parent="Markers" unique_id=813939796 instance=ExtResource("6_721ni")]
+position = Vector2(320, 192)
+
+[node name="EnemyMarker2" parent="Markers" unique_id=407681294 instance=ExtResource("6_721ni")]
+position = Vector2(192, 320)
+
+[node name="EnemyMarker3" parent="Markers" unique_id=71579999 instance=ExtResource("6_721ni")]
+position = Vector2(384, 320)
+enemy_type = "pusher"
+
+[node name="EnemyMarker4" parent="Markers" unique_id=1287618603 instance=ExtResource("6_721ni")]
+position = Vector2(384, 448)
+
+[node name="WallMarker" parent="Markers" unique_id=502597336 instance=ExtResource("7_oobhy")]
+position = Vector2(384, 384)
+
+[node name="WallMarker2" parent="Markers" unique_id=912057123 instance=ExtResource("7_oobhy")]
+position = Vector2(384, 256)
+
+[node name="WallMarker3" parent="Markers" unique_id=2081075075 instance=ExtResource("7_oobhy")]
+position = Vector2(384, 128)
+
+[node name="WallMarker4" parent="Markers" unique_id=103773035 instance=ExtResource("7_oobhy")]
+position = Vector2(256, 128)
+
+[node name="WallMarker5" parent="Markers" unique_id=1333803083 instance=ExtResource("7_oobhy")]
+position = Vector2(256, 256)
+
+[node name="WallMarker6" parent="Markers" unique_id=1038289303 instance=ExtResource("7_oobhy")]
+position = Vector2(256, 384)
+
+[node name="WallMarker7" parent="Markers" unique_id=1936124664 instance=ExtResource("7_oobhy")]
+position = Vector2(128, 384)
+
+[node name="WallMarker8" parent="Markers" unique_id=1864594986 instance=ExtResource("7_oobhy")]
+position = Vector2(128, 256)
+
+[node name="WallMarker9" parent="Markers" unique_id=6857752 instance=ExtResource("7_oobhy")]
+position = Vector2(128, 128)
+
+[node name="WallMarker10" parent="Markers" unique_id=257793481 instance=ExtResource("7_oobhy")]
+position = Vector2(448, 128)
+
+[node name="WallMarker11" parent="Markers" unique_id=132481267 instance=ExtResource("7_oobhy")]
+position = Vector2(128, 448)

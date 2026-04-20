@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/enemy_base.tscn" id="1_enemy_base_scene"]
+[ext_resource type="Script" path="res://scripts/entities/enemy_melee.gd" id="2_enemy_melee_script"]
+
+[node name="EnemyMelee" instance=ExtResource("1_enemy_base_scene")]
+script = ExtResource("2_enemy_melee_script")
+show_debug_label = true
+visual_tile_coverage = 0.62
+
+[node name="MeleeMarker" type="Polygon2D" parent="Visual"]
+color = Color(0.88, 0.22, 0.26, 0.82)
+polygon = PackedVector2Array(-12, 0, 0, -12, 12, 0, 0, 12)

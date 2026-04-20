@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://cxv1m5x4b8a80"]
+
+[ext_resource type="Script" path="res://scripts/core/game_state.gd" id="1_gamestate"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud_layer.tscn" id="2_hud_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/queue_panel_layer.tscn" id="3_queue_scene"]
+[ext_resource type="AudioStream" path="res://music/Byte Picnic.mp3" id="4_bgm"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_gamestate")
+
+[node name="EnemyLayer" type="Node2D" parent="."]
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_bgm")
+autoplay = true
+
+[node name="HUD" parent="." instance=ExtResource("2_hud_scene")]
+
+[node name="QueuePanel" parent="." instance=ExtResource("3_queue_scene")]

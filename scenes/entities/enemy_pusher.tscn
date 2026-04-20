@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/enemy_base.tscn" id="1_enemy_base_scene"]
+[ext_resource type="Script" path="res://scripts/entities/enemy_pusher.gd" id="2_enemy_pusher_script"]
+
+[node name="EnemyPusher" instance=ExtResource("1_enemy_base_scene")]
+script = ExtResource("2_enemy_pusher_script")
+show_debug_label = true
+visual_tile_coverage = 0.58
+visual_base_diameter = 20.0
+
+[node name="PusherMarker" type="Polygon2D" parent="Visual"]
+color = Color(0.98, 0.84, 0.14, 0.86)
+polygon = PackedVector2Array(0, -10, 10, 0, 0, 10, -10, 0)

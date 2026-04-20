@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://02m31pxko122"
+path="res://.godot/imported/Byte Picnic.mp3-1d53db3d663844820fb13886c4114178.mp3str"
+
+[deps]
+
+source_file="res://music/Byte Picnic.mp3"
+dest_files=["res://.godot/imported/Byte Picnic.mp3-1d53db3d663844820fb13886c4114178.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

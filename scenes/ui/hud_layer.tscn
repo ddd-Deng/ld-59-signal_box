@@ -1,0 +1,428 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/attack_icon_button.gd" id="2_attack_btn"]
+[ext_resource type="Script" path="res://scripts/ui/bash_icon_button.gd" id="3_bash_btn"]
+[ext_resource type="Script" path="res://scripts/ui/push_icon_button.gd" id="4_push_btn"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="InfoPanel" type="PanelContainer" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 900.0
+offset_bottom = 112.0
+
+[node name="RootMargin" type="MarginContainer" parent="InfoPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="InfoVBox" type="VBoxContainer" parent="InfoPanel/RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StatsRow" type="HBoxContainer" parent="InfoPanel/RootMargin/InfoVBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="LevelLabel" type="Label" parent="InfoPanel/RootMargin/InfoVBox/StatsRow"]
+layout_mode = 2
+text = "关卡: -"
+visible = false
+
+[node name="TurnLabel" type="Label" parent="InfoPanel/RootMargin/InfoVBox/StatsRow"]
+layout_mode = 2
+text = "回合: T0"
+theme_override_font_sizes/font_size = 18
+
+[node name="PhaseLabel" type="Label" parent="InfoPanel/RootMargin/InfoVBox/StatsRow"]
+layout_mode = 2
+text = "阶段: -"
+theme_override_font_sizes/font_size = 18
+
+[node name="ResourceRow" type="HBoxContainer" parent="InfoPanel/RootMargin/InfoVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HpTextLabel" type="Label" parent="InfoPanel/RootMargin/InfoVBox/ResourceRow"]
+layout_mode = 2
+text = "HP"
+theme_override_colors/font_color = Color(0.95, 0.32, 0.30, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="HpBar" type="ProgressBar" parent="InfoPanel/RootMargin/InfoVBox/ResourceRow"]
+custom_minimum_size = Vector2(170, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="HpValueLabel" type="Label" parent="InfoPanel/RootMargin/InfoVBox/ResourceRow"]
+layout_mode = 2
+text = "10/10"
+theme_override_colors/font_color = Color(0.95, 0.32, 0.30, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="TurnsLabel" type="Label" parent="InfoPanel/RootMargin/InfoVBox/ResourceRow"]
+layout_mode = 2
+text = "剩余: -"
+theme_override_font_sizes/font_size = 16
+
+[node name="HintHistoryRow" type="HBoxContainer" parent="InfoPanel/RootMargin/InfoVBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="HintHistoryButton" type="Button" parent="InfoPanel/RootMargin/InfoVBox/HintHistoryRow"]
+custom_minimum_size = Vector2(186, 42)
+layout_mode = 2
+text = "提示回看"
+theme_override_font_sizes/font_size = 17
+
+[node name="StatusLabel" type="Label" parent="InfoPanel/RootMargin/InfoVBox"]
+layout_mode = 2
+text = "状态: -"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+
+[node name="HintLabel" type="Label" parent="InfoPanel/RootMargin/InfoVBox"]
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+visible = false
+theme_override_colors/font_color = Color(0.88, 0.93, 0.66, 0.95)
+theme_override_font_sizes/font_size = 14
+
+[node name="CommandPanel" type="PanelContainer" parent="."]
+offset_left = 916.0
+offset_top = 16.0
+offset_right = 1264.0
+offset_bottom = 148.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CommandPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CommandPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AttackButton" type="Button" parent="CommandPanel/VBoxContainer/ButtonsRow"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+text = ""
+script = ExtResource("2_attack_btn")
+
+[node name="BashButton" type="Button" parent="CommandPanel/VBoxContainer/ButtonsRow"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+text = ""
+script = ExtResource("3_bash_btn")
+
+[node name="PushButton" type="Button" parent="CommandPanel/VBoxContainer/ButtonsRow"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+text = ""
+script = ExtResource("4_push_btn")
+
+[node name="SendHintLabel" type="Label" parent="CommandPanel/VBoxContainer"]
+layout_mode = 2
+text = "点击图标发送信号"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 18
+
+[node name="AbbrHintLabel" type="Label" parent="CommandPanel/VBoxContainer"]
+layout_mode = 2
+text = "Z：撤销信号    R：重开本关    Esc：主菜单    WASD：移动"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 13
+
+[node name="ModePanel" type="PanelContainer" parent="."]
+offset_left = 16.0
+offset_top = 128.0
+offset_right = 368.0
+offset_bottom = 396.0
+
+[node name="ModeMargin" type="MarginContainer" parent="ModePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="ModeVBox" type="VBoxContainer" parent="ModePanel/ModeMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ModeTitleLabel" type="Label" parent="ModePanel/ModeMargin/ModeVBox"]
+layout_mode = 2
+text = "通道模式"
+theme_override_font_sizes/font_size = 15
+
+[node name="ModeValueLabel" type="Label" parent="ModePanel/ModeMargin/ModeVBox"]
+layout_mode = 2
+text = "正常通道"
+theme_override_font_sizes/font_size = 22
+
+[node name="ModeToggleLabel" type="Label" parent="ModePanel/ModeMargin/ModeVBox"]
+layout_mode = 2
+text = "Q：切换快速通道"
+theme_override_font_sizes/font_size = 14
+
+[node name="ModeExplainLabel" type="Label" parent="ModePanel/ModeMargin/ModeVBox"]
+layout_mode = 2
+text = "正常通道：每种信号每回合可发送 1 次。若你想降低延迟压力，可按 Q 切换到快速通道。"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 13
+
+[node name="OrderTitleLabel" type="Label" parent="ModePanel/ModeMargin/ModeVBox"]
+layout_mode = 2
+text = "每回合行动顺序"
+theme_override_font_sizes/font_size = 14
+
+[node name="OrderValueLabel" type="Label" parent="ModePanel/ModeMargin/ModeVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1) 你先移动 1 格\n2) 到时信号会自动执行\n3) 敌人随后移动，并进行攻击/推箱\n4) 你再发送下一轮信号"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 13
+
+[node name="ComboGuidePanel" type="PanelContainer" parent="."]
+visible = false
+offset_left = 16.0
+offset_top = 412.0
+offset_right = 368.0
+offset_bottom = 664.0
+
+[node name="ComboGuideMargin" type="MarginContainer" parent="ComboGuidePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="ComboGuideVBox" type="VBoxContainer" parent="ComboGuidePanel/ComboGuideMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ComboGuideTitle" type="Label" parent="ComboGuidePanel/ComboGuideMargin/ComboGuideVBox"]
+layout_mode = 2
+text = "第六关起：组合技说明"
+theme_override_font_sizes/font_size = 15
+
+[node name="ComboGuideLegend" type="Label" parent="ComboGuidePanel/ComboGuideMargin/ComboGuideVBox"]
+layout_mode = 2
+text = "A=攻击(红)  B=击退(蓝)  P=推箱(黄)"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 13
+
+[node name="ComboGuideBody" type="Label" parent="ComboGuidePanel/ComboGuideMargin/ComboGuideVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "A+A：攻击周围 8 格\nB+B：把周围目标向外推 1 格\nA+B：先攻击，再击退\nA+P：把箱子挪到自身十字区域\nB+P：强力直线推箱，撞敌不停\nP+P：双段推箱，可穿墙继续推进"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 13
+
+[node name="MainMenuOverlay" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuMargin" type="MarginContainer" parent="MainMenuOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="MenuCenter" type="CenterContainer" parent="MainMenuOverlay/MenuMargin"]
+layout_mode = 2
+
+[node name="MenuCard" type="PanelContainer" parent="MainMenuOverlay/MenuMargin/MenuCenter"]
+layout_mode = 2
+custom_minimum_size = Vector2(440, 560)
+
+[node name="MenuCardMargin" type="MarginContainer" parent="MainMenuOverlay/MenuMargin/MenuCenter/MenuCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="MenuContentRow" type="HBoxContainer" parent="MainMenuOverlay/MenuMargin/MenuCenter/MenuCard/MenuCardMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="LanguageSwitchButton" type="Button" parent="MainMenuOverlay/MenuMargin/MenuCenter/MenuCard/MenuCardMargin/MenuContentRow"]
+custom_minimum_size = Vector2(132, 56)
+layout_mode = 2
+size_flags_vertical = 0
+text = "中文/English"
+theme_override_font_sizes/font_size = 22
+
+[node name="MenuVBox" type="VBoxContainer" parent="MainMenuOverlay/MenuMargin/MenuCenter/MenuCard/MenuCardMargin/MenuContentRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="MenuTitle" type="Label" parent="MainMenuOverlay/MenuMargin/MenuCenter/MenuCard/MenuCardMargin/MenuContentRow/MenuVBox"]
+layout_mode = 2
+text = "SIGNAL BOX"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+
+[node name="MenuSubtitle" type="Label" parent="MainMenuOverlay/MenuMargin/MenuCenter/MenuCard/MenuCardMargin/MenuContentRow/MenuVBox"]
+layout_mode = 2
+text = "选择关卡开始挑战"
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 18
+
+[node name="LevelListScroll" type="ScrollContainer" parent="MainMenuOverlay/MenuMargin/MenuCenter/MenuCard/MenuCardMargin/MenuContentRow/MenuVBox"]
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LevelButtons" type="VBoxContainer" parent="MainMenuOverlay/MenuMargin/MenuCenter/MenuCard/MenuCardMargin/MenuContentRow/MenuVBox/LevelListScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MenuBottomHint" type="Label" parent="MainMenuOverlay/MenuMargin/MenuCenter/MenuCard/MenuCardMargin/MenuContentRow/MenuVBox"]
+layout_mode = 2
+text = "游戏中按 Esc 可返回主菜单"
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="LevelObjectiveOverlay" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ObjectiveMargin" type="MarginContainer" parent="LevelObjectiveOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="ObjectiveCenter" type="CenterContainer" parent="LevelObjectiveOverlay/ObjectiveMargin"]
+layout_mode = 2
+
+[node name="ObjectiveCard" type="PanelContainer" parent="LevelObjectiveOverlay/ObjectiveMargin/ObjectiveCenter"]
+layout_mode = 2
+custom_minimum_size = Vector2(760, 420)
+
+[node name="ObjectiveCardMargin" type="MarginContainer" parent="LevelObjectiveOverlay/ObjectiveMargin/ObjectiveCenter/ObjectiveCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="ObjectiveVBox" type="VBoxContainer" parent="LevelObjectiveOverlay/ObjectiveMargin/ObjectiveCenter/ObjectiveCard/ObjectiveCardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ObjectiveTitle" type="Label" parent="LevelObjectiveOverlay/ObjectiveMargin/ObjectiveCenter/ObjectiveCard/ObjectiveCardMargin/ObjectiveVBox"]
+layout_mode = 2
+text = "关卡目标"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 40
+
+[node name="ObjectiveSubtitle" type="Label" parent="LevelObjectiveOverlay/ObjectiveMargin/ObjectiveCenter/ObjectiveCard/ObjectiveCardMargin/ObjectiveVBox"]
+layout_mode = 2
+text = "当前关卡"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="ObjectiveDetail" type="Label" parent="LevelObjectiveOverlay/ObjectiveMargin/ObjectiveCenter/ObjectiveCard/ObjectiveCardMargin/ObjectiveVBox"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "目标说明"
+horizontal_alignment = 1
+vertical_alignment = 0
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 21
+
+[node name="ObjectiveConfirmButton" type="Button" parent="LevelObjectiveOverlay/ObjectiveMargin/ObjectiveCenter/ObjectiveCard/ObjectiveCardMargin/ObjectiveVBox"]
+custom_minimum_size = Vector2(320, 52)
+layout_mode = 2
+text = "我知道了，开始挑战"
+
+[node name="LevelCompleteOverlay" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CompleteMargin" type="MarginContainer" parent="LevelCompleteOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="CompleteCenter" type="CenterContainer" parent="LevelCompleteOverlay/CompleteMargin"]
+layout_mode = 2
+
+[node name="CompleteCard" type="PanelContainer" parent="LevelCompleteOverlay/CompleteMargin/CompleteCenter"]
+layout_mode = 2
+custom_minimum_size = Vector2(520, 300)
+
+[node name="CompleteCardMargin" type="MarginContainer" parent="LevelCompleteOverlay/CompleteMargin/CompleteCenter/CompleteCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="CompleteVBox" type="VBoxContainer" parent="LevelCompleteOverlay/CompleteMargin/CompleteCenter/CompleteCard/CompleteCardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="CompleteTitle" type="Label" parent="LevelCompleteOverlay/CompleteMargin/CompleteCenter/CompleteCard/CompleteCardMargin/CompleteVBox"]
+layout_mode = 2
+text = "通关！"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 40
+
+[node name="CompleteSubtitle" type="Label" parent="LevelCompleteOverlay/CompleteMargin/CompleteCenter/CompleteCard/CompleteCardMargin/CompleteVBox"]
+layout_mode = 2
+text = "当前关卡通关完成"
+horizontal_alignment = 1
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="CompleteButtonsRow" type="HBoxContainer" parent="LevelCompleteOverlay/CompleteMargin/CompleteCenter/CompleteCard/CompleteCardMargin/CompleteVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="NextLevelButton" type="Button" parent="LevelCompleteOverlay/CompleteMargin/CompleteCenter/CompleteCard/CompleteCardMargin/CompleteVBox/CompleteButtonsRow"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "下一关"
+
+[node name="MenuButton" type="Button" parent="LevelCompleteOverlay/CompleteMargin/CompleteCenter/CompleteCard/CompleteCardMargin/CompleteVBox/CompleteButtonsRow"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "主菜单"

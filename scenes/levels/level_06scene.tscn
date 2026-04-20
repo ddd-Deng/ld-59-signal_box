@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dpgkmy10xmu3f"]
+
+[ext_resource type="Script" uid="uid://cutc8ldwh8obt" path="res://scripts/levels/level_scene_definition.gd" id="1_pce1g"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/origin_marker.tscn" id="2_w4gwd"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/player_marker.tscn" id="3_hhwo2"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/box_marker.tscn" id="4_ie8a0"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/goal_marker.tscn" id="5_vgasm"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/wall_marker.tscn" id="6_emw34"]
+[ext_resource type="PackedScene" path="res://scenes/level_markers/enemy_marker.tscn" id="7_w4gwd"]
+
+[node name="Level06Scene" type="Node2D" unique_id=1027449077]
+script = ExtResource("1_pce1g")
+level_name = "Level6"
+level_order = 6
+board_hint_size = Vector2i(7, 6)
+stair_distance_edges = PackedInt32Array(2, 5, 8)
+stair_delay_values = PackedInt32Array(1, 2, 3, 4)
+distance_delay_table = PackedInt32Array(0, 1, 1, 2, 2, 3)
+
+[node name="PlayableCells" type="Node2D" parent="." unique_id=755371072]
+
+[node name="Markers" type="Node2D" parent="." unique_id=86681424]
+
+[node name="Origin" parent="Markers" unique_id=978633326 instance=ExtResource("2_w4gwd")]
+
+[node name="Player" parent="Markers" unique_id=46169441 instance=ExtResource("3_hhwo2")]
+position = Vector2(128, 320)
+
+[node name="BoxA" parent="Markers" unique_id=1713746993 instance=ExtResource("4_ie8a0")]
+position = Vector2(192, 320)
+
+[node name="GoalA" parent="Markers" unique_id=1655290918 instance=ExtResource("5_vgasm")]
+position = Vector2(384, 0)
+
+[node name="WallA" parent="Markers" unique_id=1637487017 instance=ExtResource("6_emw34")]
+position = Vector2(128, 192)
+
+[node name="WallA2" parent="Markers" unique_id=1712298141 instance=ExtResource("6_emw34")]
+position = Vector2(128, 64)
+
+[node name="WallA21" parent="Markers" unique_id=81391854 instance=ExtResource("6_emw34")]
+position = Vector2(64, 64)
+
+[node name="WallA22" parent="Markers" unique_id=917380867 instance=ExtResource("6_emw34")]
+position = Vector2(64, 128)
+
+[node name="WallA23" parent="Markers" unique_id=2054940043 instance=ExtResource("6_emw34")]
+position = Vector2(64, 192)
+
+[node name="WallA24" parent="Markers" unique_id=565642133 instance=ExtResource("6_emw34")]
+position = Vector2(0, 192)
+
+[node name="WallA25" parent="Markers" unique_id=866720119 instance=ExtResource("6_emw34")]
+position = Vector2(0, 128)
+
+[node name="WallA26" parent="Markers" unique_id=1137114528 instance=ExtResource("6_emw34")]
+position = Vector2(0, 64)
+
+[node name="WallA27" parent="Markers" unique_id=1333108760 instance=ExtResource("6_emw34")]
+position = Vector2(64, 0)
+
+[node name="WallA28" parent="Markers" unique_id=1805928225 instance=ExtResource("6_emw34")]
+position = Vector2(128, 0)
+
+[node name="WallA3" parent="Markers" unique_id=1238358151 instance=ExtResource("6_emw34")]
+position = Vector2(320, 192)
+
+[node name="WallA4" parent="Markers" unique_id=394680047 instance=ExtResource("6_emw34")]
+position = Vector2(320, 128)
+
+[node name="WallA6" parent="Markers" unique_id=727957258 instance=ExtResource("6_emw34")]
+position = Vector2(128, 128)
+
+[node name="WallA7" parent="Markers" unique_id=166868825 instance=ExtResource("6_emw34")]
+position = Vector2(64, 256)
+
+[node name="WallA8" parent="Markers" unique_id=1098708036 instance=ExtResource("6_emw34")]
+position = Vector2(0, 256)
+
+[node name="WallA9" parent="Markers" unique_id=909698222 instance=ExtResource("6_emw34")]
+position = Vector2(256, 256)
+
+[node name="WallA10" parent="Markers" unique_id=1075389963 instance=ExtResource("6_emw34")]
+position = Vector2(256, 320)
+
+[node name="WallA12" parent="Markers" unique_id=1842444986 instance=ExtResource("6_emw34")]
+position = Vector2(384, 256)
+
+[node name="WallA13" parent="Markers" unique_id=1900049047 instance=ExtResource("6_emw34")]
+position = Vector2(384, 320)
+
+[node name="WallA14" parent="Markers" unique_id=361916618 instance=ExtResource("6_emw34")]
+position = Vector2(384, 192)
+
+[node name="WallA15" parent="Markers" unique_id=99371180 instance=ExtResource("6_emw34")]
+position = Vector2(384, 128)
+
+[node name="WallA16" parent="Markers" unique_id=128915398 instance=ExtResource("6_emw34")]
+position = Vector2(384, 64)
+
+[node name="WallA17" parent="Markers" unique_id=1169213787 instance=ExtResource("6_emw34")]
+position = Vector2(320, 64)
+
+[node name="WallA18" parent="Markers" unique_id=1865331042 instance=ExtResource("6_emw34")]
+position = Vector2(256, 64)
+
+[node name="WallA19" parent="Markers" unique_id=940092089 instance=ExtResource("6_emw34")]
+position = Vector2(256, 128)
+
+[node name="WallA20" parent="Markers" unique_id=1822806117 instance=ExtResource("6_emw34")]
+position = Vector2(256, 192)
+
+[node name="EnemyMarker" parent="Markers" unique_id=274467478 instance=ExtResource("7_w4gwd")]
+position = Vector2(320, 256)
+enemy_type = "pusher"
